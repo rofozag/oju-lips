@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - OJU LIPS CARE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+    
+    <main class="faq-page">
+        <h1>Contact Us</h1>
+        <div class="faq-container">
+            <div class="faq-info">
+                <h2>Get in Touch</h2>
+                <p>We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+                <div class="faq-details">
+                    <p><strong>Email:</strong> info@ojulipscare.com</p>
+                    <p><strong>Phone:</strong> 0703 110 8301</p>
+                    <p><strong>Address:</strong>Obada Abeokuta, Ogun state.</p>
+                </div>
+            </div>
+            <div class="faq-form">
+                <h2>Send us a Message</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <div id="footer"></div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

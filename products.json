@@ -1,0 +1,67 @@
+[
+    {
+        "id": 1,
+        "name": "Rose Petal Lip Gloss",
+        "price": 23985,
+        "category": "lip-gloss",
+        "image": "lip.png",
+        "description": "A hydrating lip gloss infused with natural rose extracts for a soft, shiny finish."
+    },
+    {
+        "id": 2,
+        "name": "Honey Lip Scrub",
+        "price": 19485,
+        "category": "lip-scrub",
+        "image": "scrub.png",
+        "description": "Gentle exfoliating scrub with honey and sugar to smooth and nourish dry lips."
+    },
+    {
+        "id": 3,
+        "name": "Mint Lip Balm",
+        "price": 13485,
+        "category": "lip-balm",
+        "image": "balm.png",
+        "description": "Cooling lip balm with peppermint oil for instant relief and long-lasting moisture."
+    },
+    {
+        "id": 4,
+        "name": "Lip Gloss Starter Kit",
+        "price": 53985,
+        "category": "lip-gloss-kit",
+        "image": "kit.png",
+        "description": "Complete kit with 3 lip gloss shades, applicator, and storage case."
+    },
+    {
+        "id": 5,
+        "name": "Berry Bliss Lip Gloss",
+        "price": 25485,
+        "category": "lip-gloss",
+        "image": "berry.png",
+        "description": "Tart berry-flavored gloss with antioxidant-rich ingredients for healthy lips."
+    },
+    {
+        "id": 6,
+        "name": "Vanilla Lip Scrub",
+        "price": 20985,
+        "category": "lip-scrub",
+        "image": "van.png",
+        "description": "Sweet vanilla-scented scrub to gently exfoliate and soften chapped lips."
+    },
+    {
+        "id": 7,
+        "name": "Chocolate Lip Scrub",
+        "price": 18750,
+        "category": "lip-scrub",
+        "image": "cho.png",
+        "description": "Sweet chocolate-scented scrub to gently exfoliate and soften chapped lips."
+    },
+
+    {
+        "id": 7,
+        "name": "Chocolate Lip Scrub",
+        "price": 18750,
+        "category": "lip-scrub",
+        "image": "cho.png",
+        "description": "Sweet chocolate-scented scrub to gently exfoliate and soften chapped lips."
+    }
+]

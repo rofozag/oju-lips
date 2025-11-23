@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - OJU LIPS CARE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <main class="admin-page">
+        <h1>Admin Panel - Add New Product</h1>
+        <div class="admin-form-container">
+            <form id="add-product-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Price</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select id="product-category" required>
+                        <option value="lip-gloss">Lip Gloss</option>
+                        <option value="lip-scrub">Lip Scrub</option>
+                        <option value="lip-balm">Lip Balm</option>
+                        <option value="lip-gloss-kit">Lip Gloss Kit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-image"> Import Image</label>
+                    <input type="image" id="product-image" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Product</button>
+            </form>
+        </div>
+
+        <div class="existing-products">
+            <h2>Existing Products</h2>
+            <div id="products-list"></div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductsList();
+        });
+
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const newProduct = {
+                name: document.getElementById('product-name').value,
+                price: parseFloat(document.getElementById('product-price').value),
+                category: document.getElementById('product-category').value,
+                image: document.getElementById('product-image').value,
+                description: document.getElementById('product-description').value
+            };
+
+            saveProduct(newProduct);
+
+            // Clear form
+            e.target.reset();
+
+            // Reload products list
+            loadProductsList();
+
+            alert('Product added successfully!');
+        });
+
+        function loadProductsList() {
+            const container = document.getElementById('products-list');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'admin-product-item';
+                productItem.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" style="width: 50px; height: 50px;">
+                    <div>
+                        <h4>${product.name}</h4>
+                        <p>₦${product.price} - ${product.category}</p>
+                    </div>
+                    <button onclick="deleteProduct(${product.id})">Delete</button>
+                `;
+                container.appendChild(productItem);
+            });
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products = products.filter(p => p.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProductsList();
+                alert('Product deleted!');
+            }
+        }
+    </script>
+</body>
+</html>

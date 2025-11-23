@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - OJU LIPS CARE</title>
+    <link rel="stylesheet" href="style.css">
+   
+    <style>
+       
+
+.cart-container {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+  width: 90%;
+  max-width: 600px;
+}
+
+.brand {
+  text-align: center;
+  color: #ff69b4;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.cart-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#cart-items {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: #fff0f6;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(255, 182, 193, 0.2);
+}
+
+#cart-items img {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-details h3 {
+  margin: 0;
+  color: #444;
+  font-size: 16px;
+}
+
+.item-details p {
+  margin: 4px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.total {
+  font-weight: bold;
+  color: #ff69b4;
+}
+
+.remove-btn {
+  background: #ffccd5;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #333;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background: #ff99b4;
+  color: #fff;
+}
+
+.checkout {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.checkout-btn {
+  background: #ff69b4;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background: #ff4fa3;
+}
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    
+    <main class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        <div id="cart-items"></div>
+        <div id="cart-total"></div>
+        <div class="cart-actions">
+            <a href="product.html" class="btn-secondary">Continue Shopping</a>
+            <a href="checkout.html" class="btn-primary">Proceed to Checkout</a>
+        </div>
+    </div>
+    </main>
+    
+    <div id="footer"></div>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+        });
+        
+        function loadCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty.</p>';
+                cartTotal.innerHTML = '';
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <p>₦${item.price} x ${item.quantity}</p>
+                            <p>Total: ₦${itemTotal.toFixed(2)}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotal.innerHTML = `<h2>Total: ₦${total.toFixed(2)}</h2>`;
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            loadCart();
+        }
+    </script>
+</body>
+</html>
